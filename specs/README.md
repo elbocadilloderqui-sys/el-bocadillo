@@ -19,5 +19,6 @@ Este proyecto se trabaja con **Spec Driven Development**: ninguna funcionalidad 
 | 004 | [Menú real: bebidas, tragos y burgers de la casa](./004-menu-real/spec.md) | implementada (faltan 3 precios) |
 | 005 | [Pedido por pasos](./005-pedido-por-pasos/spec.md) | implementada |
 | 006 | [Backoffice de ventas (/admin)](./006-backoffice-ventas/spec.md) | implementada (falta conectar Supabase) |
+| 007 | [Aviso de costo de envío en delivery](./007-aviso-envio/spec.md) | implementada |
 
 Próximas ideas en [`roadmap.md`](./roadmap.md).

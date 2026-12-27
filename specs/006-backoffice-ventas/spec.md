@@ -36,6 +36,7 @@ Se toman la estructura y los flujos; la piel es la de El Bocadillo (DESIGN.md).
 - R7: Los pedidos quedan pendientes hasta que el admin los confirme o cancele. Sin vencimiento automático.
 - R8: `/admin/*` exige sesión (proxy) y ser admin (chequeo en servidor + RLS en la base).
 - R9: Mobile first: barra de navegación inferior en el celular, botones ≥ 44px.
+- R10: Botón "Actualizar" en el encabezado de todo el panel: vuelve a pedir los datos de la pantalla actual para ver pedidos nuevos sin recargar la página.
 
 ## Criterios de aceptación
 - [ ] CA1: Con la base configurada, un pedido enviado aparece como pendiente en `/admin/pedidos` con el mismo texto que llegó por WhatsApp.
@@ -44,6 +45,7 @@ Se toman la estructura y los flujos; la piel es la de El Bocadillo (DESIGN.md).
 - [ ] CA4: Confirmar un delivery con envío $2.000 suma su subtotal a "sin envío" y subtotal + $2.000 a "con envío".
 - [ ] CA5: Un usuario logueado que no está en `admins` no ve ningún dato.
 - [ ] CA6: Mandar precios alterados desde el navegador no cambia los importes guardados.
+- [ ] CA8: Con /admin abierto, un pedido nuevo aparece al tocar "Actualizar".
 - [ ] CA7: `pnpm test && pnpm lint && pnpm typecheck && pnpm build` pasan.
 
 ## Modelo de datos

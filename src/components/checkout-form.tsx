@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, Motorbike } from "lucide-react";
 import type { ReactNode } from "react";
 import { orderStore } from "@/data/store";
 import type { Checkout, DeliveryMode, PaymentMethod } from "@/lib/order/types";
@@ -37,6 +37,15 @@ export function CheckoutForm({ checkout, remember, errors }: Props) {
       ) : null}
       {checkout.mode === "delivery" ? (
         <div className="-mt-2 space-y-4">
+          <div role="note" className="flex gap-3 rounded-[10px] bg-raised px-4 py-3.5">
+            <Motorbike className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
+            <div>
+              <p className="font-semibold">El envío se suma aparte</p>
+              <p className="mt-0.5 text-sm text-muted">
+                El total no incluye el envío. Depende de tu zona y te lo confirmamos por WhatsApp antes de preparar el pedido.
+              </p>
+            </div>
+          </div>
           <Field id="street" label="Calle y número" error={errors.street}>
             <input
               id="street"
@@ -58,7 +67,6 @@ export function CheckoutForm({ checkout, remember, errors }: Props) {
               placeholder="Ej: portón negro, timbre 2"
             />
           </Field>
-          <p className="text-sm text-muted">El costo de envío te lo confirmamos por WhatsApp.</p>
         </div>
       ) : null}
 
@@ -93,7 +101,7 @@ export function CheckoutForm({ checkout, remember, errors }: Props) {
         onChange={(payment) => update({ payment })}
       />
       {checkout.payment === "efectivo" ? (
-        <Field id="cashAmount" label="¿Con cuánto abonás?" optional hint="Así te llevamos el vuelto justo." error={errors.cashAmount}>
+        <Field id="cashAmount" label="¿Con cuánto abonás?" optional hint={checkout.mode === "delivery" ? "Así te llevamos el vuelto justo. Sumá el envío." : "Así te llevamos el vuelto justo."} error={errors.cashAmount}>
           <input
             id="cashAmount"
             inputMode="numeric"
