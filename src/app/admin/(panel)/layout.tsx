@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { RefreshButton } from "@/components/admin/refresh-button";
 import { logout } from "../actions";
 
 export const metadata: Metadata = {
@@ -19,15 +20,18 @@ export default function PanelLayout({ children }: { children: ReactNode }) {
           <span className="text-sm font-semibold text-muted">Ventas</span>
         </Link>
         <AdminNav />
-        <form action={logout}>
-          <button
-            type="submit"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-muted transition hover:bg-surface hover:text-text"
-          >
-            <LogOut className="size-4" aria-hidden />
-            Salir
-          </button>
-        </form>
+        <div className="flex shrink-0 items-center">
+          <RefreshButton />
+          <form action={logout}>
+            <button
+              type="submit"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-muted transition hover:bg-surface hover:text-text"
+            >
+              <LogOut className="size-4" aria-hidden />
+              Salir
+            </button>
+          </form>
+        </div>
       </header>
       <main className="mx-auto w-full max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10">{children}</main>
     </div>
