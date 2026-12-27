@@ -14,7 +14,7 @@ Next.js (App Router) + TypeScript + Tailwind CSS, deploy en Vercel. Elegido por 
 
 Clientes de El Bocadillo, hamburguesería de smash burgers "comida al paso" en Presidente Derqui (Pilar, Buenos Aires). Llegan desde WhatsApp: escriben al local, el local les responde automáticamente con el link de esta página. Usan el celular, muchas veces de noche (el local abre hasta las 3:00), con hambre y apuro. Su trabajo: elegir burgers/papas/bebidas, personalizarlas y mandar el pedido sin ida y vuelta de mensajes.
 
-Usuario secundario: quien atiende el WhatsApp del local, que recibe el pedido ya escrito y estructurado y solo confirma (costo de envío, alias de transferencia, tiempo).
+Usuario secundario: quien atiende el WhatsApp del local, que recibe el pedido ya escrito y estructurado y solo confirma (costo de envío, alias de transferencia, tiempo). Después marca la venta como confirmada en el backoffice (`/admin`), desde el celular, para que sume a la caja del día.
 
 ## Product Purpose
 
@@ -37,8 +37,10 @@ No es una plataforma de delivery genérica: es el mostrador de El Bocadillo en e
 - Costo de envío: a confirmar por WhatsApp (no se calcula en la página).
 - Pago informado (no procesado): efectivo (con "¿con cuánto abonás?" para el vuelto) o transferencia (el local pasa el alias por WhatsApp).
 - Personalización de burgers: tamaño simple/doble/triple con precio distinto, extras pagos, quitar ingredientes, aclaración libre por producto.
-- Sin backend en v1; el carrito vive en el navegador. Menú en un único archivo de datos tipado para editar precios fácil.
-- A futuro (no en v1): pagos automáticos, panel del local, persistencia de pedidos, horarios dinámicos.
+- El carrito vive en el navegador. Menú en un único archivo de datos tipado para editar precios fácil.
+- Cada pedido enviado se guarda en Supabase (spec 006) sin frenar la apertura de WhatsApp.
+- Backoffice en `/admin` (login del dueño): confirmación manual de ventas, caja del día (corte 05:00) con y sin envío, reportes por día/mes/año, más vendidos y clientes/leads.
+- A futuro: pagos automáticos, edición del menú desde el panel, horarios dinámicos, pedidos perdidos automáticos.
 - Abierto: precios y catálogo definitivos (vienen del catálogo de WhatsApp Business del local).
 
 ## Brand Commitments
