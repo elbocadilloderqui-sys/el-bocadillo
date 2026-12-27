@@ -337,7 +337,14 @@ Al pie de cada paso del menú. A la izquierda, si hay ítems, una píldora raise
 ### Comanda térmica (componente firma)
 El ticket es papel sin radio con borde dentado, Martian Mono a 12.5px, 28px arriba, 32px abajo y 20px de lado. Cada renglón es exactamente el texto del mensaje de WhatsApp; los controles de cantidad (papelera, restar, sumar en círculos de 36px) van en Archivo y no forman parte del texto. Las secciones se separan con corte punteado. Sobre el papel hay una **boca de comandera** (barra casi negra de 12px con su ranura) y el papel sale por debajo: con cada cambio de cantidad todo el ticket avanza 18px desde la ranura (560ms, ease-out-expo) y la línea tocada se imprime con recorte de arriba hacia abajo y queda sobre el marcador. Debajo, siempre, la frase "Esto es exactamente lo que le llega al local por WhatsApp." La comanda vive en la hoja "Tu pedido" (mobile) o en la columna lateral (desktop); en el menú, el estado del pedido lo da la barra "Ver pedido".
 
-## Do's and Don'ts
+### Backoffice de ventas (/admin, spec 006)
+Superficie de trabajo (modo Operate) con la misma piel: noche de tres escalones, Archivo para toda la UI y los datos, Gloock solo en títulos de pantalla y de sección, papel térmico solo para mostrar la comanda que llegó por WhatsApp.
+- **Navegación:** barra inferior fija en el celular (4 destinos de 64px de alto sobre surface, activo en dorado); desde 640px pasa a píldoras en el encabezado.
+- **Caja:** tarjeta surface de 22px de radio con el monto en Archivo 600 a 2.75rem (3.75rem desde 640px), dorado y tabular, y el switch "Con envío / Sin envío" (segmento en píldora sobre raised). El gráfico de la misma pantalla sigue al switch.
+- **Pedido:** tarjeta surface de 16px con código, hora, cliente, entrega y pago a la izquierda y total dorado a la derecha. Estado con punto de 8px: dorado por confirmar, verde confirmado, coral cancelado (los cancelados al 70% y el total tachado). "Confirmar venta" es la acción dorada; "Cancelar" y "Volver a por confirmar" son ghost.
+- **Gráficos:** barras propias en SVG/CSS, dorado al 40% y la barra de hoy en dorado pleno; tabla oculta para lectores de pantalla.
+- **Filtros:** las mismas chips de categoría del menú; los períodos navegan con flechas circulares de 44px.
+
 
 ### Do:
 - **Do** tomar la estructura de las grandes cadenas (tarjetas con foto, agregado rápido, barra de pedido, sugerencias en la revisión) y vestirla con la marca propia.

@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { orderStore, useOrder } from "@/data/store";
 import { buildTicket, ticketToText, whatsappUrl } from "@/lib/order/message";
 import { formatMoney, subtotal } from "@/lib/order/pricing";
+import { newClientRef, recordOrder } from "@/lib/order/send";
 import type { Product } from "@/lib/order/types";
 import { validateCheckout, type CheckoutErrors } from "@/lib/order/validate";
 import { CheckoutForm } from "./checkout-form";
@@ -70,6 +71,8 @@ export function ComandaPanel({ getProduct, onEmpty, onNewOrder }: Props) {
     }
     const text = ticketToText(buildTicket({ orderId, lines, checkout, getProduct }));
     const url = whatsappUrl(text);
+    // Queda registrado para el backoffice (spec 006); no se espera la respuesta.
+    recordOrder({ clientRef: newClientRef(), code: orderId, lines, checkout });
     // Sin "noopener" en features: con él window.open devuelve null y no se puede detectar el bloqueo.
     const win = window.open(url, "_blank");
     if (win) win.opener = null;
