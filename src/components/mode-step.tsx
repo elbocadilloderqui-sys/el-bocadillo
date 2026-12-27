@@ -4,7 +4,7 @@ import { ChevronRight, Motorbike, ShoppingBag, Utensils, type LucideIcon } from 
 import type { DeliveryMode } from "@/lib/order/types";
 
 const options: { id: DeliveryMode; label: string; hint: string; Icon: LucideIcon }[] = [
-  { id: "delivery", label: "Delivery", hint: "Te lo llevamos en moto", Icon: Motorbike },
+  { id: "delivery", label: "Delivery", hint: "Te lo llevamos en moto · envío según tu zona", Icon: Motorbike },
   { id: "retiro", label: "Paso a retirar", hint: "Por Dorrego 413, Pte. Derqui", Icon: ShoppingBag },
   { id: "local", label: "Para consumir en el local", hint: "Comés acá", Icon: Utensils },
 ];

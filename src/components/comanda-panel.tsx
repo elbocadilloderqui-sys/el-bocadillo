@@ -106,10 +106,15 @@ export function ComandaPanel({ getProduct, onEmpty, onNewOrder }: Props) {
 
       {lines.length ? (
         <div className="sticky bottom-0 mt-auto bg-ground pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          {checkout.mode === "delivery" ? (
+            <p className="mb-2 text-center text-sm text-muted">
+              <span className="font-semibold text-text">+ envío</span> según tu zona, a confirmar
+            </p>
+          ) : null}
           <button
             type="button"
             onClick={send}
-            className="flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-gold px-6 text-lg font-semibold text-on-gold transition hover:bg-gold-strong active:scale-[0.98]"
+            className="flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-gold px-6 text-lg font-semibold whitespace-nowrap text-on-gold transition hover:bg-gold-strong active:scale-[0.98]"
           >
             <WhatsAppIcon className="size-6" />
             Enviar pedido · <span className="tabular">{formatMoney(total)}</span>
